@@ -1,3 +1,39 @@
+import streamlit as st
+
+def check_password():
+    if st.session_state.get('auth_ok'):
+        return True
+    st.title('Error $ Bot - Lock')
+    pwd = st.text_input('Enter Password', type='password')
+    if st.button('Unlock'):
+        if pwd == '0099':
+            st.session_state['auth_ok'] = True
+            st.rerun()
+        else:
+            st.error('Wrong password')
+    return False
+
+if not check_password():
+    st.stop()
+
+import streamlit as st
+
+def check_password():
+    if st.session_state.get('auth_ok'):
+        return True
+    st.title('Error $ Bot - Lock')
+    pwd = st.text_input('Enter Password', type='password')
+    if st.button('Unlock'):
+        if pwd == 'MyBot@99':
+            st.session_state['auth_ok'] = True
+            st.rerun()
+        else:
+            st.error('Wrong password')
+    return False
+
+if not check_password():
+    st.stop()
+
 from datetime import datetime, timedelta
 import html
 import json
